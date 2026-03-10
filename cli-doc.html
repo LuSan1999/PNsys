@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>文档详情 - PNSYS</title>
+    <meta name="description" content="PNSYS CLI 文档详情 — 信息录入页" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="cli-doc.css" />
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            <div class="logo-icon">PN</div>
+            <span class="logo-text">PNSYS</span>
+        </a>
+        <div class="nav-right">
+            <span class="nav-time" id="navTime"></span>
+        </div>
+    </nav>
+
+    <main class="main-content cli-page">
+        <div class="subpage-header">
+            <a href="cli.html" class="back-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+                返回 CLI
+            </a>
+            <h1 class="subpage-title" id="docTitle">文档详情</h1>
+        </div>
+
+        <!-- 表单容器：由 cli-doc.js 动态渲染 -->
+        <div class="doc-forms-container" id="docFormsContainer"></div>
+
+        <!-- 底部保存按钮 -->
+        <div class="doc-save-bar">
+            <button class="doc-save-btn" id="docSaveBtn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                    <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                    <polyline points="7 3 7 8 15 8"></polyline>
+                </svg>
+                保存
+            </button>
+        </div>
+    </main>
+
+    <!-- 统一弹窗（单例，由 JS 动态填充内容） -->
+    <div class="modal-overlay" id="docModal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 class="modal-title" id="docModalTitle">选择</h3>
+                <button class="modal-close" id="docModalClose">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+                <div class="modal-search-wrap">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input type="text" class="modal-search" id="docModalSearch" placeholder="搜索..." />
+                </div>
+            </div>
+            <div class="modal-body" id="docModalBody">
+                <!-- 选项由 JS 动态渲染 -->
+            </div>
+            <div class="modal-footer">
+                <button class="modal-cancel" id="docModalCancel">取消</button>
+                <button class="modal-confirm" id="docModalConfirm">确认</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 编辑弹窗（VIST弹窗等动态行编辑用） -->
+    <div class="modal-overlay" id="editModal">
+        <div class="modal-box edit-modal-box">
+            <div class="modal-header">
+                <h3 class="modal-title" id="editModalTitle">Edit</h3>
+                <button class="modal-close" id="editModalClose">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body" id="editModalBody">
+                <!-- 字段由 JS 动态渲染 -->
+            </div>
+            <div class="modal-footer">
+                <button class="modal-cancel" id="editModalCancel">取消</button>
+                <button class="modal-confirm" id="editModalConfirm">确认</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">&copy; 2026 PNSYS &mdash; CLI 信息录入系统</footer>
+    <script src="script.js"></script>
+    <script src="api.js"></script>
+    <script src="cli-data.js"></script>
+    <script src="cli-doc.js"></script>
+</body>
+
+</html>

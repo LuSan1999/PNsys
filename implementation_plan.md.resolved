@@ -1,0 +1,99 @@
+# 为 PNSYS 添加 Flask 后端服务器
+
+当前 PNSYS 是纯静态前端项目，使用 `python -m http.server 3000` 托管。本方案将其升级为 **Flask 后端服务器**，提供：
+- 静态文件托管（替代 `python -m http.server`）
+- RESTful API 接口供前端调用
+- SQLite 数据库实现本地数据持久化
+
+## 技术选型
+
+| 项目 | 选择 | 理由 |
+|------|------|------|
+| 后端框架 | Flask 3.0.3 | 已安装，轻量，Python 生态 |
+| 数据库 | SQLite | 零配置，Python 内置，文件级存储 |
+| 端口 | 3000 | 保持与原有配置一致 |
+
+## Proposed Changes
+
+### 后端服务器
+
+#### [NEW] [server.py](file:///d:/PNSYS/server.py)
+
+Flask 应用主文件，职责：
+
+1. **静态文件托管** — 将 `d:\PNSYS` 下的 HTML/CSS/JS 文件作为静态资源提供，与原 `python -m http.server` 行为一致
+2. **SQLite 初始化** — 启动时自动创建 `pnsys.db`，初始化 `documents` 表
+3. **REST API 端点**：
+
+| 端点 | 方法 | 功能 |
+|------|------|------|
+| `/api/documents` | GET | 获取所有文档列表 |
+| `/api/documents` | POST | 创建新文档（文件名、函数名、视图、模组） |
+| `/api/documents/<id>` | GET | 获取单个文档详情 |
+| `/api/documents/<id>` | PUT | 更新文档 |
+| `/api/documents/<id>` | DELETE | 删除文档 |
+
+`documents` 表结构：
+
+```sql
+CREATE TABLE IF NOT EXISTS documents (
+  id          INTEGER PRIMARY KEY AUTOINCREMENT,
+  filename    TEXT NOT NULL,
+  functions   TEXT DEFAULT '',      -- 逗号分隔值
+  views       TEXT DEFAULT '',      -- 逗号分隔值
+  modules     TEXT DEFAULT '',      -- 逗号分隔值
+  created_at  TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at  TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+```
+
+> [!NOTE]
+> 数据库文件 `pnsys.db` 将自动创建在 `d:\PNSYS\` 目录下，作为本地持久化存储。
+
+---
+
+### 前端 API 模块
+
+#### [NEW] [api.js](file:///d:/PNSYS/api.js)
+
+封装前端与后端通信的工具模块：
+
+```javascript
+const API = {
+  BASE: '/api',
+  async getDocuments() { ... },
+  async createDocument(data) { ... },
+  async getDocument(id) { ... },
+  async updateDocument(id, data) { ... },
+  async deleteDocument(id) { ... }
+};
+```
+
+前端后续通过 `API.createDocument({...})` 等方法与后端交互。
+
+---
+
+### 工作流更新
+
+#### [MODIFY] [reload.md](file:///d:/PNSYS/.agents/workflows/reload.md)
+
+将启动命令从 `python -m http.server 3000` 更新为 `python server.py`。
+
+---
+
+### 技术文档更新
+
+#### [MODIFY] [PNSYS_技术方案.md](file:///d:/PNSYS/PNSYS_技术方案.md)
+
+在技术栈、文件结构、启动方式等章节中补充后端相关内容。
+
+---
+
+## Verification Plan
+
+### 自动验证（浏览器测试）
+
+1. 启动 `python server.py`，确认服务器在 `localhost:3000` 正常运行
+2. 浏览器访问 `http://localhost:3000/`，确认首页正常显示
+3. 浏览器访问 `http://localhost:3000/api/documents`，确认返回空数组 `[]`
+4. 通过浏览器 DevTools 或命令行测试 POST `/api/documents` 创建文档
